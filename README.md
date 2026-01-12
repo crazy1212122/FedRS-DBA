@@ -4,7 +4,7 @@
 </div>
 
 
-## python environment
+## Experiment environment
 
 conda env create -f fedrs.yml
 
@@ -16,7 +16,7 @@ We mainly use the open-sourced Fedreated remote sensing dataset as fellows:
 - FedRS-5: [https://huggingface.co/datasets/LiberiOnTerra/FedRS-5]
 
 
-# Acknowledgement
+## Acknowledgement
 This work can not be done without the help of the following repos:
 
 - FedRS-Bench: [https://github.com/dongdongzhaoUP/FedRS-Bench]
