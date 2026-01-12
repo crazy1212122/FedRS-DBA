@@ -4,23 +4,23 @@ import argparse
 def get_args():
     parser = argparse.ArgumentParser()
     # initialization
-    parser.add_argument('--init_seed', type=int, default=0, help="random seed")
+    parser.add_argument('--init_seed', type=int, default=2, help="random seed")
     parser.add_argument('--device', type=str, default='cuda:0', help='the device to run the program')
 
     # log
     parser.add_argument('--log_file_name', type=str, default=None, help='the log file name')
-    parser.add_argument('--logdir', type=str, required=False, default="./logs/", help='log directory path')
-    parser.add_argument('--modeldir', type=str, required=False, default="./checkpoints/", help='model directory path')
-    parser.add_argument("--use_wandb", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument('--logdir', type=str, required=False, default="/home/swk/remote_sensing/FedRS-Bench/logs/", help='log directory path')
+    parser.add_argument('--modeldir', type=str, required=False, default="/home/swk/remote_sensing/FedRS-Bench/checkpoints/", help='model directory path')
+    parser.add_argument("--use_wandb", action=argparse.BooleanOptionalAction, default=True, help="whether to use wandb to log training process")
 
     # benchmark
     parser.add_argument('--download_data', type=int, default=0, help='whether to download the dataset')
-    parser.add_argument('--dataset', type=str, default='RS-15', help='dataset used for training')
+    parser.add_argument('--dataset', type=str, default='RS-5', help='dataset used for training')
     parser.add_argument('--dataset_form', type=str, default='imagefolder', help='the storage method for the dataset')
-    parser.add_argument('--val_distribution', type=int, default='1', help='which distribution to use for validating')
-    parser.add_argument('--datadir', type=str, required=False, default="../dataset/", help="data directory")
+    parser.add_argument('--val_distribution', type=int, default='2', help='which distribution to use for validating')
+    parser.add_argument('--datadir', type=str, required=False, default="/home/swk/remote_sensing/fed-remote-sensing/FedRS", help="data directory")
     parser.add_argument('--n_parties', type=int, default=135, help='number of workers in a distributed cluster')    
-    parser.add_argument('--comm_round', type=int, default=500, help='number of maximum communication round') 
+    parser.add_argument('--comm_round', type=int, default=300, help='number of maximum communication round') 
     parser.add_argument('--epochs', type=int, default=5, help='number of local epochs')   
     parser.add_argument('--partition', type=str, default='noniid-1', choices=['noniid-1', 'noniid-2'], help='the data partitioning strategy')
     parser.add_argument('--beta', type=float, default=0.5, help='the parameter for the dirichlet distribution for data partitioning')
@@ -28,12 +28,12 @@ def get_args():
     parser.add_argument('--train_global_imb', type=int, default=0, help='the imbalance ratio of global training set, 0 denotes uniform')
     
     # general parameters in training
-    parser.add_argument('--alg', type=str, default='fedavg', help='federated algorithm')
+    parser.add_argument('--alg', type=str, default='fedheal', help='federated algorithm')
     parser.add_argument('--model', type=str, default='resnet18', help='neural network used in training')
     parser.add_argument('--out_dim', type=int, default=256, help='the output dimension for the projection layer')
     parser.add_argument('--batch_size', type=int, default=64, help='input batch size for training')
     parser.add_argument('--optimizer', type=str, default='sgd', help='the optimizer')
-    parser.add_argument('--lr', type=float, default=0.005, help='learning rate')
+    parser.add_argument('--lr', type=float, default=0.01, help='learning rate')
     parser.add_argument('--reg', type=float, default=1e-5, help="L2 regularization strength")
     parser.add_argument('--save_model',type=int,default=0)
     
@@ -62,8 +62,16 @@ def get_args():
     parser.add_argument('--gamma', type=float, default=0.75)
     parser.add_argument('--eps', type=float, default=1e-6)
 
-    parser.add_argument('--att_ratio', type=float, default=0.3, help='the att ratio for fedpcb')
+    parser.add_argument('--att_ratio', type=float, default=0.2, help='the att ratio for fedpcb')
     parser.add_argument('--pretrain_round', type=int, default=0, help='the pretrain round for fedpcb')
+
+    parser.add_argument('--lamda', type=float, default=0.1)
+
+    ## fedheal parameters
+    parser.add_argument('--threshold', type=float, default=0.3, help='threshold of HEAL')
+    parser.add_argument('--wHEAL', type=int, default=1, help='whether to use HEAL or not')  
+    parser.add_argument('--tau', type=float, default=0.4, help='fedheal_tau')
+    parser.add_argument('--moment_beta', type=float, default=0.4, help='momentum update beta')
 
     args = parser.parse_args()
     return args

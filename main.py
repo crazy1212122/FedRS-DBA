@@ -8,26 +8,27 @@ from args import get_args
 from utils.utils import *
 
 torch.set_num_threads(4)
-os.environ["HTTPS_PROXY"] = "http://10.162.115.65:7890"
-os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+os.environ["HTTPS_PROXY"] = "socks5h://127.0.0.1:1080"
+# torch.set_num_threads(4)
+# os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 
 
 def run():
     # Configurations
     args = get_args()
 
-    if args.use_wandb:
-        wandb.init()
-        for key in dict(wandb.config):
-            setattr(args, key, dict(wandb.config)[key])
-        wandb.config.update(args)
-        wandb.run.name = f"{args.alg}_{args.model}_lr{args.lr}"
+    # if args.use_wandb:
+    #     wandb.init()
+    #     for key in dict(wandb.config):
+    #         setattr(args, key, dict(wandb.config)[key])
+    #     wandb.config.update(args)
+    #     wandb.run.name = f"{args.alg}_{args.model}_lr{args.lr}_att{args.att_ratio}_seed{args.init_seed}_{args.partition}_local{args.epochs}_clients{args.sample_num}_lamda{args.lamda}"
 
     if args.dataset_form == "imagefolder":
         if args.dataset == "RS-5":
-            args.datadir = "./dataset/FedRS-5"
+            args.datadir = "/home/swk/remote_sensing/FedRS-Bench/FedRS-5"
         elif args.dataset == "RS-15":
-            args.datadir = "./dataset/FedRS"
+            args.datadir = "/home/swk/remote_sensing/fed-remote-sensing/FedRS"
     elif args.dataset_form == "parquet":
         args.datadir = "./dataset/FedRS/"
     if args.alg == "feddisco":
@@ -155,8 +156,11 @@ if __name__ == "__main__":
         sweep_configuration = {
             "method": "grid",
             "parameters": {
-                "lr": {
-                    "values": [1e-2, 1e-1],
+                # "lr": {
+                #     "values": [1e-2, 1e-1],
+                # },
+                "init_seed":{
+                    "values": [0,1,2],
                 },
             },
         }

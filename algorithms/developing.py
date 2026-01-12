@@ -78,13 +78,13 @@ def developing_alg(
                 ptm_global_model = copy.deepcopy(global_w)
                 n = args.sample_num
 
-                tv_flat_checks = collect_tv_flat_checks(nets_this_round, ptm_global_model, remove_keys=bn_stat_keys)
+                tv_flat_checks = collect_tv_flat_checks(nets_this_round, ptm_global_model, remove_keys=bn_stat_keys) # \tau_k
                 all_checks = tv_flat_checks
                 _, d = all_checks.shape
                 print(f"tv_flat_checks shape: {tv_flat_checks.shape}")
 
-                all_checks_abs = clamp(torch.abs(all_checks), min_ratio=0.01, max_ratio=0.01)
-                clamped_all_checks = torch.sign(all_checks) * all_checks_abs
+                all_checks_abs = clamp(torch.abs(all_checks), min_ratio=0.01, max_ratio=0.01) # |\tilde{\tau}_k|
+                clamped_all_checks = torch.sign(all_checks) * all_checks_abs # \tilde{\tau}_k
 
                 att_ratio = args.att_ratio
                 all_checks_normalized = torch.sign(all_checks) * normalize(all_checks_abs, dim=1)

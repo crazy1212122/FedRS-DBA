@@ -47,7 +47,10 @@ def fedprox_alg(args, n_comm_rounds, nets, global_model, party_list_rounds, net_
         # Test
         test_acc, conf_matrix, _ = compute_accuracy(global_model, test_dl, get_confusion_matrix=True, device=device)
         record_test_acc_list.append(test_acc)
+        if args.use_wandb:
+            import wandb
 
+            wandb.log({"test_acc": test_acc, "best_test_acc": best_test_acc})
         if(best_test_acc<test_acc):
             best_test_acc=test_acc
             logger.info('New Best best test acc:%f'% test_acc)

@@ -90,7 +90,7 @@ def normalize(x, dim=0):
 def clamp(x, min_ratio=0, max_ratio=0):
     """
     根据比例对张量进行裁剪，移除极值
-
+oi
     Args:
         x: 输入张量
         min_ratio: 最小比例，用于确定下界

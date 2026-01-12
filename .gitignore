@@ -118,3 +118,9 @@ nohup
 .idea/
 wandb/
 log/
+
+FedRS/
+logfiles/
+reasoning.py
+test_prompts.json
+collect_json.py
