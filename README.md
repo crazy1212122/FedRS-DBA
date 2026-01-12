@@ -10,8 +10,10 @@ conda env create -f fedrs.yml
 
 ## Dataset Source
 We mainly use the open-sourced Fedreated remote sensing dataset as fellows:
---FedRS: [https://huggingface.co/datasets/LiberiOnTerra/FedRS]
---FedRS-5: [https://huggingface.co/datasets/LiberiOnTerra/FedRS-5]
+
+- FedRS: [https://huggingface.co/datasets/LiberiOnTerra/FedRS]
+
+- FedRS-5: [https://huggingface.co/datasets/LiberiOnTerra/FedRS-5]
 
 
 # Acknowledgement
