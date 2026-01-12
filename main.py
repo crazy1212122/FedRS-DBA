@@ -26,9 +26,9 @@ def run():
 
     if args.dataset_form == "imagefolder":
         if args.dataset == "RS-5":
-            args.datadir = "/home/swk/remote_sensing/FedRS-Bench/FedRS-5"
+            args.datadir = "./dataset/FedRS/FedRS-5/"
         elif args.dataset == "RS-15":
-            args.datadir = "/home/swk/remote_sensing/fed-remote-sensing/FedRS"
+            args.datadir = "./dataset/FedRS/FedRS-15/"
     elif args.dataset_form == "parquet":
         args.datadir = "./dataset/FedRS/"
     if args.alg == "feddisco":

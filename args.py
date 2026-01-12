@@ -9,8 +9,8 @@ def get_args():
 
     # log
     parser.add_argument('--log_file_name', type=str, default=None, help='the log file name')
-    parser.add_argument('--logdir', type=str, required=False, default="/home/swk/remote_sensing/FedRS-Bench/logs/", help='log directory path')
-    parser.add_argument('--modeldir', type=str, required=False, default="/home/swk/remote_sensing/FedRS-Bench/checkpoints/", help='model directory path')
+    parser.add_argument('--logdir', type=str, required=False, default="./logs/", help='log directory path')
+    parser.add_argument('--modeldir', type=str, required=False, default="./checkpoints/", help='model directory path')
     parser.add_argument("--use_wandb", action=argparse.BooleanOptionalAction, default=True, help="whether to use wandb to log training process")
 
     # benchmark
