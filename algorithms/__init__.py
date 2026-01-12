@@ -5,6 +5,6 @@ from algorithms.feddyn import feddyn_alg
 from algorithms.feddc import feddc_alg
 from algorithms.fednova import fednova_alg
 from algorithms.fedprox import fedprox_alg
-from algorithms.developing import developing_alg
+from algorithms.FedRS_DBA import developing_alg
 from algorithms.fedheal import fedheal_alg
 from .client import train_net

@@ -218,7 +218,7 @@ def local_train_net(nets, args, train_dl=None, global_model=None, prev_model_poo
     for net_id, net in nets.items():
         train_dl_local = train_dl[net_id]
         n_epoch = args.epochs
-        if args.alg in ["fedavg", "fednova", "feddisco", "fedavgm", "fedavg-dp", "developing", "fedheal"]:
+        if args.alg in ["fedavg", "fednova", "feddisco", "fedavgm", "fedavg-dp", "FedRS_DBA", "fedheal"]:
             train_net(net_id, net, train_dl_local, n_epoch, args, logger=logger)
         elif args.alg == "fedprox":
             train_net_fedprox(net_id, net, global_model, train_dl_local, n_epoch, args, logger=logger)
