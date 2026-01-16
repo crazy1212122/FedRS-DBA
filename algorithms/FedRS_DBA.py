@@ -1,7 +1,68 @@
 from algorithms.client import local_train_net
-from utils.pcb import *
 from utils.utils import *
+from collections import OrderedDict
 
+def normalize(x, dim=0):
+    min_values, _ = torch.min(x, dim=dim, keepdim=True)
+    max_values, _ = torch.max(x, dim=dim, keepdim=True)
+    y = (x - min_values) / (max_values - min_values)
+    return y
+
+def clamp(x, min_ratio=0, max_ratio=0):
+    
+    if len(x.size()) == 1:  
+        d = x.size(0)
+        sorted_x, _ = torch.sort(x)
+        min = sorted_x[int(d * min_ratio)]
+        max = sorted_x[int(d * (1 - max_ratio) - 1)]
+    else:  
+        d = x.size(1)
+        sorted_x, _ = torch.sort(x, dim=1)
+        min = sorted_x[:, int(d * min_ratio)].unsqueeze(1)
+        max = sorted_x[:, int(d * (1 - max_ratio) - 1)].unsqueeze(1)
+
+    clamped_x = torch.clamp(x, min, max)
+
+    return clamped_x
+
+def state_dict_to_vector(state_dict, remove_keys=[]):
+    shared_state_dict = copy.deepcopy(state_dict)
+    for key in remove_keys:
+        if key in shared_state_dict:
+            del shared_state_dict[key]
+    sorted_shared_state_dict = OrderedDict(sorted(shared_state_dict.items()))
+    return torch.nn.utils.parameters_to_vector([value.reshape(-1) for key, value in sorted_shared_state_dict.items()])
+
+def vector_to_state_dict(vector, state_dict, remove_keys=[]):
+    # create a reference dict to define the order of the vector
+    reference_dict = copy.deepcopy(state_dict)
+    for key in remove_keys:
+        if key in reference_dict:
+            del reference_dict[key]
+    sorted_reference_dict = OrderedDict(sorted(reference_dict.items()))
+
+    # create a shared state dict using the refence dict
+    torch.nn.utils.vector_to_parameters(vector, sorted_reference_dict.values())
+
+    # add back the encoder and decoder embedding weights.
+    if "transformer.shared.weight" in sorted_reference_dict:
+        for key in remove_keys:
+            sorted_reference_dict[key] = sorted_reference_dict["transformer.shared.weight"]
+    return sorted_reference_dict
+
+def collect_tv_flat_checks(nets, ptm_model, remove_keys=[]):
+    all_checks = []
+
+    flat_ptm = state_dict_to_vector(ptm_model, remove_keys)
+
+    for net in nets.values():
+        state_dict = net.state_dict()
+        flat_params = state_dict_to_vector(state_dict, remove_keys)
+        tv_flat_check = flat_params - flat_ptm
+        all_checks.append(tv_flat_check)
+
+    tv_flat_checks = torch.stack(all_checks)
+    return tv_flat_checks
 
 def developing_alg(
     args,
